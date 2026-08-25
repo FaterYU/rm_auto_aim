@@ -175,6 +175,14 @@ void ArmorDetectorNode::imageCallback(const sensor_msgs::msg::Image::ConstShared
       }
     }
 
+    // Sort the armors by the distance to the image center,
+    // the one closest to the image center has the highest priority
+    std::sort(
+      armors_msg_.armors.begin(), armors_msg_.armors.end(),
+      [](const auto & a1, const auto & a2) {
+        return a1.distance_to_image_center < a2.distance_to_image_center;
+      });
+
     // Publishing detected armors
     armors_pub_->publish(armors_msg_);
 
